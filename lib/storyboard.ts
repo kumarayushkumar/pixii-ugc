@@ -101,9 +101,12 @@ async function retry<T>(
       last = e;
       const msg = e instanceof Error ? e.message : String(e);
       const isRateLimit = /(503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|overloaded)/i.test(msg);
-      const isMalformed = /Expected \d+ shots/i.test(msg) || /no JSON/i.test(msg);
+      const isMalformed =
+        e instanceof SyntaxError ||
+        /Expected \d+ shots/i.test(msg) ||
+        /no JSON/i.test(msg) ||
+        /JSON/i.test(msg);
       if (!isRateLimit && !isMalformed) throw e;
-      // Rate limits need cooldown; malformed output just needs another swing.
       const wait = isRateLimit ? STORYBOARD_RETRY_BASE_MS * (i + 1) : 1000;
       console.log(`[storyboard] ${msg.slice(0, 100)} — retry ${i + 1}/${attempts} in ${wait / 1000}s`);
       await new Promise((r) => setTimeout(r, wait));
