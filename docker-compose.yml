@@ -1,0 +1,11 @@
+services:
+  pixie:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env.production
+    volumes:
+      - outputs:/app/public/outputs
+    restart: unless-stopped
+volumes:
+  outputs: {}

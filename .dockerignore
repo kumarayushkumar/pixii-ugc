@@ -1,0 +1,19 @@
+node_modules
+.next
+.env
+.env.local
+.env.production
+tmp
+public/outputs/*
+!public/outputs/.gitkeep
+.git
+*.log
+.DS_Store
+.vscode
+.idea
+
+# Service account JSONs — pass via GOOGLE_APPLICATION_CREDENTIALS_JSON env var instead
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
